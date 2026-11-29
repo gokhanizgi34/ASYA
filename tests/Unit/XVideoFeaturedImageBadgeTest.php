@@ -24,7 +24,8 @@ class XVideoFeaturedImageBadgeTest extends TestCase
         $this->assertSame(40, $topColor['green']);
         $this->assertSame(80, $topColor['blue']);
 
-        $color = imagecolorsforindex($image, imagecolorat($image, 400, 40));
+        // Sample the red strip below the label, not a pixel that can land on white text.
+        $color = imagecolorsforindex($image, imagecolorat($image, 400, 64));
         $this->assertGreaterThan(150, $color['red']);
         $this->assertLessThan(100, $color['green']);
         $this->assertLessThan(100, $color['blue']);

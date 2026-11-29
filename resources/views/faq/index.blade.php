@@ -5,7 +5,6 @@ $sections = [
 ['Haberler','Haber içeriklerini oluşturur, düzenler ve yayın öncesi yönetir.','Yeni haber ekleyin, başlık ve metni tamamlayın, durumunu kaydedin.'],
 ['SEO Analizi','Bir haberin arama motoru uygunluğunu ölçer ve iyileştirme önerileri verir.','Haber ayrıntısından SEO ekranını açıp analizi çalıştırın.'],
 ['Ham Haber Havuzu','Kaynaklardan gelen işlenmemiş haberleri toplar ve toplu işlem uygular.','Kayıtları filtreleyin; uygun olanları seçip işleme veya habere dönüştürün.'],
-['Burçlar','Günlük burç içeriklerini hazırlar ve düzenler.','Günü hazırlayın, burç metinlerini gözden geçirip güncelleyin.'],
 ['AI Yazarlar','Yapay zekâ destekli köşe yazarı profilleri ve yazı taslakları oluşturur.','Yazar kişiliğini tanımlayın; konu verip taslak üretin ve editör kontrolünden geçirin.'],
 ['Promptlar','Yapay zekâ talimatlarını merkezi ve tekrar kullanılabilir biçimde saklar.','Prompt ekleyin, simülasyonda sınayın ve ilgili iş akışında kullanın.'],
 ['AI Haber Üretimi','Çok sayıda içeriği toplu görevler halinde üretir.','İçerik grubunu ve adetleri belirleyin; görevi kuyruğa gönderip sonucu izleyin.'],

@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 class EditorialAutomationScheduleTest extends TestCase
 {
-    public function test_horoscopes_and_daily_recipes_are_scheduled_for_0001_in_istanbul(): void
+    public function test_news_import_and_daily_recipes_are_scheduled_for_0001_in_istanbul(): void
     {
         $events = collect(app(Schedule::class)->events());
 

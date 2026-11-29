@@ -37,8 +37,6 @@ use App\Http\Controllers\ErrorLogStatusController;
 use App\Http\Controllers\FailedPublicationBulkDispatchController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\GoogleTrendQuotaController;
-use App\Http\Controllers\HoroscopeDayController;
-use App\Http\Controllers\HoroscopeForecastController;
 use App\Http\Controllers\LearnedRouteController;
 use App\Http\Controllers\LearnedRouteStatusController;
 use App\Http\Controllers\MultiSiteDistributionController;
@@ -122,11 +120,6 @@ Route::middleware(['auth', EnsureUserIsActive::class, ApplySystemSettings::class
     Route::resource('tarifler', RecipeController::class)
         ->parameters(['tarifler' => 'recipe'])
         ->names('recipes');
-
-    Route::post('/burclar/gun-hazirla', HoroscopeDayController::class)->name('horoscopes.day');
-    Route::get('/burclar', [HoroscopeForecastController::class, 'index'])->name('horoscopes.index');
-    Route::get('/burclar/{horoscopeForecast}/duzenle', [HoroscopeForecastController::class, 'edit'])->name('horoscopes.edit');
-    Route::put('/burclar/{horoscopeForecast}', [HoroscopeForecastController::class, 'update'])->name('horoscopes.update');
 
     Route::get('/ai-kose-yazarlari/taslaklar/yeni', [ColumnistDraftController::class, 'create'])->name('columnist-drafts.create');
     Route::post('/ai-kose-yazarlari/taslaklar', [ColumnistDraftController::class, 'store'])->name('columnist-drafts.store');

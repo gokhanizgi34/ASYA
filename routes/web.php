@@ -52,7 +52,6 @@ use App\Http\Controllers\RawNewsAllActionController;
 use App\Http\Controllers\RawNewsBulkActionController;
 use App\Http\Controllers\RawNewsItemController;
 use App\Http\Controllers\RawNewsProductionController;
-use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\ScheduleEntryController;
 use App\Http\Controllers\ScheduleEntryStatusController;
 use App\Http\Controllers\SearchConsoleSitemapSubmissionController;
@@ -114,12 +113,6 @@ Route::middleware(['auth', EnsureUserIsActive::class, ApplySystemSettings::class
     Route::resource('haberler', ArticleController::class)
         ->parameters(['haberler' => 'article'])
         ->names('articles');
-
-    Route::post('/tarifler/{recipe}/yayin-merkezine-gonder', [RecipeController::class, 'publish'])->name('recipes.publish');
-    Route::post('/tarifler/uret', [RecipeController::class, 'generate'])->name('recipes.generate');
-    Route::resource('tarifler', RecipeController::class)
-        ->parameters(['tarifler' => 'recipe'])
-        ->names('recipes');
 
     Route::get('/ai-kose-yazarlari/taslaklar/yeni', [ColumnistDraftController::class, 'create'])->name('columnist-drafts.create');
     Route::post('/ai-kose-yazarlari/taslaklar', [ColumnistDraftController::class, 'store'])->name('columnist-drafts.store');

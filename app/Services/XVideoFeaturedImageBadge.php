@@ -95,6 +95,10 @@ class XVideoFeaturedImageBadge
 
     private function fontPath(): ?string
     {
+        if (! function_exists('imagettftext') || ! function_exists('imagettfbbox')) {
+            return null;
+        }
+
         foreach ([
             base_path('resources/fonts/DejaVuSans-Bold.ttf'),
             'C:\\Windows\\Fonts\\arialbd.ttf',

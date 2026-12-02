@@ -98,6 +98,65 @@ class SocialAutoPublisherTest extends TestCase
         $this->assertNotNull($account->fresh()->last_published_at);
     }
 
+    public function test_instagram_requires_a_direct_video_url_to_create_and_publish_a_post(): void
+    {
+        Queue::fake();
+        Http::fake();
+        $agency = Agency::factory()->create();
+        $editor = User::factory()->editor()->for($agency)->create();
+        $account = SocialPublishingAccount::factory()->for($agency)->create(['platform' => 'instagram']);
+
+        foreach ([null, 'https://example.com/photo.jpg?file=video.mp4', 'https://example.com/news#video.mp4'] as $mediaUrl) {
+            $this->actingAs($editor)->post(route('social-publishing.posts.store'), $this->postPayload($account, [
+                'media_url' => $mediaUrl,
+            ]))->assertSessionHasErrors('media_url');
+        }
+
+        $videoUrl = 'https://example.com/clip.MP4?signature=token';
+        $this->actingAs($editor)->post(route('social-publishing.posts.store'), $this->postPayload($account, [
+            'media_url' => $videoUrl,
+        ]))->assertSessionHasNoErrors();
+
+        $post = SocialPost::query()->sole();
+        $this->assertSame($videoUrl, $post->media_url);
+
+        $this->actingAs($editor)->post(route('social-posts.dispatch', $post))->assertSessionHasNoErrors();
+        Queue::assertPushed(PublishSocialPost::class, fn (PublishSocialPost $job): bool => $job->socialPostId === $post->id);
+
+        (new PublishSocialPost($post->id))->handle(app(SocialPublisher::class));
+
+        $post->refresh();
+        $this->assertSame(SocialPostStatus::Published, $post->status);
+        $this->assertStringStartsWith('local-instagram-', $post->external_id);
+        Http::assertNothingSent();
+    }
+
+    public function test_existing_instagram_photo_post_cannot_be_dispatched_or_published(): void
+    {
+        Queue::fake();
+        Http::fake();
+        $agency = Agency::factory()->create();
+        $editor = User::factory()->editor()->for($agency)->create();
+        $account = SocialPublishingAccount::factory()->for($agency)->create(['platform' => 'instagram']);
+        $post = SocialPost::factory()->for($agency)->for($account, 'account')->create([
+            'media_url' => 'https://example.com/photo.jpg',
+        ]);
+
+        $this->actingAs($editor)->post(route('social-posts.dispatch', $post))->assertSessionHasErrors('media_url');
+        $this->assertSame(SocialPostStatus::Draft, $post->fresh()->status);
+        Queue::assertNothingPushed();
+
+        $post->update(['status' => SocialPostStatus::Queued]);
+        (new PublishSocialPost($post->id))->handle(app(SocialPublisher::class));
+
+        $post->refresh();
+        $this->assertSame(SocialPostStatus::Failed, $post->status);
+        $this->assertSame(SocialPublishingAccount::INSTAGRAM_VIDEO_REQUIRED, $post->error_message);
+        $this->assertNull($post->external_id);
+        $this->assertNull($account->fresh()->last_published_at);
+        Http::assertNothingSent();
+    }
+
     public function test_scheduled_post_is_queued_with_delay_and_output_is_escaped(): void
     {
         Queue::fake();

@@ -5,6 +5,7 @@ namespace App\Jobs;
 use App\Models\SocialPost;
 use App\Services\SocialPublisher;
 use App\SocialPostStatus;
+use DomainException;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -51,7 +52,7 @@ class PublishSocialPost implements ShouldBeUnique, ShouldQueue
                 'error_message' => $exception->getMessage(),
             ]);
 
-            if ($post->account?->publish_mode !== 'x_api_v2') {
+            if (! ($exception instanceof DomainException) && $post->account?->publish_mode !== 'x_api_v2') {
                 throw $exception;
             }
         }

@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Models\SocialPost;
+use App\Models\SocialPublishingAccount;
+use DomainException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -18,6 +20,10 @@ class SocialPublisher
     {
         $post->loadMissing('account');
         $account = $post->account;
+
+        if (! $account->acceptsPostMedia($post->media_url)) {
+            throw new DomainException(SocialPublishingAccount::INSTAGRAM_VIDEO_REQUIRED);
+        }
 
         if (! $account->is_active || blank($account->access_token)) {
             throw new RuntimeException('Sosyal yayın hesabı aktif değil veya erişim anahtarı eksik.');

@@ -34,7 +34,7 @@
                 <label>Bağlı haber<select name="article_id" class="mt-1 w-full rounded-xl border border-white/10 bg-slate-900 px-3 py-2.5"><option value="">Bağımsız gönderi</option>@foreach ($articles as $article)<option value="{{ $article->id }}">{{ $article->title }}</option>@endforeach</select></label>
                 <label class="sm:col-span-2">Gönderi metni<textarea name="content" rows="5" required maxlength="5000" class="mt-1 w-full rounded-xl border border-white/10 bg-slate-900 px-3 py-2.5">{{ old('content') }}</textarea></label>
                 <label>Bağlantı<input type="url" name="link_url" class="mt-1 w-full rounded-xl border border-white/10 bg-slate-900 px-3 py-2.5"></label>
-                <label>Medya URL<input type="url" name="media_url" class="mt-1 w-full rounded-xl border border-white/10 bg-slate-900 px-3 py-2.5"></label>
+                <label>Medya URL<input type="url" name="media_url" class="mt-1 w-full rounded-xl border border-white/10 bg-slate-900 px-3 py-2.5"><span class="mt-1 block text-xs text-slate-400">Instagram için doğrudan MP4 veya MOV bağlantısı zorunludur.</span></label>
                 <label class="sm:col-span-2">Planlanan zaman<input type="datetime-local" name="scheduled_for" class="mt-1 w-full rounded-xl border border-white/10 bg-slate-900 px-3 py-2.5"></label>
             </div>
             <button class="rounded-xl bg-cyan-300 px-5 py-3 font-black text-slate-950">Taslağı oluştur</button>

@@ -45,6 +45,10 @@ class StoreSocialPostRequest extends FormRequest
                 $validator->errors()->add('content', 'X gönderisi en fazla 280 karakter olabilir.');
             }
 
+            if (! $validator->errors()->has('media_url') && ! $account->acceptsPostMedia($this->input('media_url'))) {
+                $validator->errors()->add('media_url', SocialPublishingAccount::INSTAGRAM_VIDEO_REQUIRED);
+            }
+
             if (filled($this->input('article_id'))) {
                 $article = Article::find($this->integer('article_id'));
 

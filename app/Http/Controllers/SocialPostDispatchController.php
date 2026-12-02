@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Jobs\PublishSocialPost;
 use App\Models\SocialPost;
+use App\Models\SocialPublishingAccount;
 use App\SocialPostStatus;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
@@ -17,6 +18,10 @@ class SocialPostDispatchController extends Controller
 
         if (in_array($socialPost->status, [SocialPostStatus::Queued, SocialPostStatus::Published], true)) {
             throw ValidationException::withMessages(['status' => 'Bu gönderi zaten kuyrukta veya yayımlanmış.']);
+        }
+
+        if (! $socialPost->account->acceptsPostMedia($socialPost->media_url)) {
+            throw ValidationException::withMessages(['media_url' => SocialPublishingAccount::INSTAGRAM_VIDEO_REQUIRED]);
         }
 
         $socialPost->update([
